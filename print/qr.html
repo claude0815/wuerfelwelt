@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>QR-Codes zum Ausdrucken – WürfelWelt</title>
+<link rel="stylesheet" href="../css/app.css">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<script type="module" src="../js/app/qr-druckseite.js"></script>
+</head>
+<body class="druckseite">
+<header class="druck-kopf nicht-drucken">
+  <a class="zurueck" href="../#/"><span>‹ Zurück zur App</span></a>
+  <h1>QR-Codes zum Ausdrucken</h1>
+  <p>Jede Karte führt direkt zu einem Modell. Ausschneiden, auf Arbeitsblätter kleben oder an
+    Stationen auslegen. Die Kinder scannen den Code mit der Kamera-App des iPads.</p>
+  <div class="druck-steuerung">
+    <label>Fach
+      <select id="fach"></select>
+    </label>
+    <button type="button" class="knopf gross" id="drucken">Drucken</button>
+  </div>
+  <p class="klein" id="druck-hinweis"></p>
+</header>
+<main id="karten" class="qr-karten" aria-live="polite"></main>
+</body>
+</html>

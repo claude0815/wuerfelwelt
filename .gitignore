@@ -1,0 +1,16 @@
+# Abhängigkeiten der lokalen Werkzeuge
+node_modules/
+
+# Eigene Arbeitsdateien, z. B. fremde Würfelbilder – NICHT einchecken
+private/
+
+# Lokale Zertifikate für den HTTPS-Testserver
+tools/certs/
+
+# Temporäre Dateien der Werkzeuge
+.tmp/
+*.y4m
+
+# Systemdateien
+.DS_Store
+Thumbs.db

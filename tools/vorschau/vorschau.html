@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vorschaubild erzeugen</title>
+<!-- Wird nur vom Vorbereitungsskript (tools/modell-vorbereiten.mjs) im Hintergrund geöffnet. -->
+<style>
+  html, body { margin: 0; background: transparent; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from '../../vendor/three/three.bundle.min.js';
+
+const p = new URLSearchParams(location.search);
+const datei = p.get('datei');
+const groesse = Number(p.get('groesse') || 512);
+const [gier, neigung] = (p.get('blick') || '30,15').split(',').map(Number);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(groesse, groesse);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const szene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+szene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const licht = new THREE.DirectionalLight(0xffffff, 0.8);
+licht.position.set(1, 2, 3);
+szene.add(licht);
+
+const loader = new THREE.GLTFLoader();
+loader.setMeshoptDecoder(THREE.MeshoptDecoder);
+const draco = new THREE.DRACOLoader();
+draco.setDecoderPath('../../vendor/three/draco/');
+loader.setDRACOLoader(draco);
+
+try {
+  const gltf = await loader.loadAsync('../../' + datei);
+  const modell = gltf.scene;
+  // Animiertes Modell: ersten Moment der ersten Animation zeigen (Ruhepose sieht oft seltsam aus)
+  if (gltf.animations?.length) {
+    const mixer = new THREE.AnimationMixer(modell);
+    mixer.clipAction(gltf.animations[0]).play();
+    mixer.update(Math.min(0.5, gltf.animations[0].duration / 3));
+  }
+  szene.add(modell);
+  modell.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(modell);
+  const mitte = box.getCenter(new THREE.Vector3());
+  const kugel = box.getBoundingSphere(new THREE.Sphere());
+
+  const kamera = new THREE.PerspectiveCamera(30, 1, kugel.radius / 100, kugel.radius * 100);
+  const abstand = kugel.radius / Math.sin(THREE.MathUtils.degToRad(30 / 2)) * 1.02;
+  const g = THREE.MathUtils.degToRad(gier);
+  const n = THREE.MathUtils.degToRad(neigung);
+  kamera.position.set(
+    mitte.x + abstand * Math.cos(n) * Math.sin(g),
+    mitte.y + abstand * Math.sin(n),
+    mitte.z + abstand * Math.cos(n) * Math.cos(g),
+  );
+  kamera.lookAt(mitte);
+  renderer.render(szene, kamera);
+  window.__info = { dreiecke: renderer.info.render.triangles };
+  window.__fertig = true;
+} catch (e) {
+  window.__fehler = String(e?.message || e);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "wuerfelwelt",
+  "version": "0.8.0",
+  "private": true,
+  "description": "WürfelWelt – AR-Web-App: 3D-Modelle auf einem Papierwürfel",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "vendor": "node tools/vendor.mjs",
+    "serve": "node tools/serve-https.mjs",
+    "wuerfel": "node tools/wuerfel/erzeugen.mjs",
+    "test:ar": "node tools/test/ar-test.mjs",
+    "test:reichweite": "node tools/test/reichweite.mjs",
+    "modell": "node tools/modell-vorbereiten.mjs",
+    "pruefen": "node tools/katalog-pruefen.mjs",
+    "symbole": "node tools/app-symbole.mjs",
+    "offline": "node tools/offline-liste.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "esbuild": "^0.28.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "1.63.0",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6",
+    "three": "0.187.0"
+  }
+}

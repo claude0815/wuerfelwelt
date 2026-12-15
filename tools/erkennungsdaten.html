@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Würfel-Erkennungsdaten erzeugen</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14161a; }
+  h1 { font-size: 1.5rem; }
+  section { border: 1px solid #ccd; border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .vorschau { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: .75rem 0; }
+  .vorschau canvas, .vorschau img { width: 100%; height: auto; border: 1px solid #999; }
+  .vorschau figure { margin: 0; font-size: .8rem; text-align: center; }
+  button { font: inherit; padding: .5rem 1rem; border-radius: 8px; border: 0; background: #1849a9; color: #fff; cursor: pointer; }
+  button:disabled { background: #999; }
+  progress { width: 100%; }
+  code { background: #eef; padding: 0 .25em; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Würfel-Erkennungsdaten erzeugen</h1>
+<p>Dieses Werkzeug läuft nur auf deinem Rechner. Es lädt nichts hoch. Ergebnis ist eine
+  <code>.mind</code>-Datei, die du in der App unter
+  „Einstellungen → Weiteren Würfel verwenden“ laden kannst.</p>
+
+<section>
+  <h2>Sechs Bilder auswählen</h2>
+  <p>Wähle genau 6 quadratische Bilder in dieser Reihenfolge: vorne, oben, links, rechts, unten, hinten
+    (siehe <code>config.js</code>). Die Bilder sollen nur die Fläche <em>innerhalb</em> des Rands zeigen.</p>
+  <p><label>Bilder: <input type="file" id="eigen-bilder" accept="image/*" multiple></label></p>
+  <p><label>Dateiname: <input type="text" id="eigen-name" value="wuerfel.mind"></label></p>
+  <div class="vorschau" id="eigen-vorschau"></div>
+  <p><button id="eigen-los" disabled>Erkennungsdaten erzeugen</button></p>
+  <progress id="eigen-fortschritt" max="100" value="0" hidden></progress>
+  <p id="eigen-status"></p>
+</section>
+
+<script type="module">
+  import { ladeBilder, aufZielgroesse, kompiliere, herunterladen } from './erkennungsdaten.js';
+
+  const $ = (id) => document.getElementById(id);
+  function zeige(ziel, bilder, namen) {
+    ziel.innerHTML = '';
+    bilder.forEach((b, i) => {
+      const fig = document.createElement('figure');
+      fig.append(b, Object.assign(document.createElement('figcaption'), { textContent: namen[i] || '' }));
+      ziel.append(fig);
+    });
+  }
+  async function erzeuge(bilder, prefix, dateiname) {
+    const fp = $(prefix + '-fortschritt');
+    fp.hidden = false;
+    $(prefix + '-status').textContent = 'Wird berechnet … (kann 1–2 Minuten dauern)';
+    const { daten, merkmale } = await kompiliere(bilder, (p) => { fp.value = p; });
+    herunterladen(daten, dateiname);
+    $(prefix + '-status').textContent = `Fertig: ${dateiname} (${(daten.length / 1024).toFixed(0)} KB). ` +
+      'Merkmale je Seite: ' + merkmale.map((m) => m.punkte + '/' + m.verfolgung).join(', ');
+  }
+
+  let eigeneBilder = null;
+  $('eigen-bilder').addEventListener('change', async (e) => {
+    const dateien = [...e.target.files];
+    if (dateien.length !== 6) { $('eigen-status').textContent = 'Bitte genau 6 Bilder auswählen.'; return; }
+    const imgs = await ladeBilder(dateien.map((d) => URL.createObjectURL(d)));
+    eigeneBilder = imgs.map(aufZielgroesse);
+    zeige($('eigen-vorschau'), eigeneBilder, dateien.map((d) => d.name));
+    $('eigen-los').disabled = false;
+  });
+  $('eigen-los').addEventListener('click', () => erzeuge(eigeneBilder, 'eigen', $('eigen-name').value || 'wuerfel.mind'));
+</script>
+</body>
+</html>

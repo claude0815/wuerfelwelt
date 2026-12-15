@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Datenschutz: Die Seite darf technisch nur Dateien der eigenen Adresse laden. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>WürfelWelt</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1849a9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WürfelWelt">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- startbildschirme:anfang (npm run symbole) -->
+<!-- startbildschirme:ende -->
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<!-- ===== Katalog (Startseite) ===== -->
+<main id="katalog" class="seite katalog">
+  <header class="kopf">
+    <div class="kopf-text">
+      <h1 tabindex="-1" data-text="name">WürfelWelt</h1>
+      <p data-text="untertitel">3D-Modelle zum In-die-Hand-Nehmen</p>
+    </div>
+    <div class="kopf-knoepfe">
+      <button type="button" id="start-ar" class="knopf start-knopf" data-symbol="wuerfel">
+        <span>Würfel starten<small id="start-modell"></small></span>
+      </button>
+      <a href="#/einstellungen" class="rundknopf" data-symbol="einstellungen" aria-label="Einstellungen" title="Einstellungen"></a>
+    </div>
+  </header>
+  <p id="offline-hinweis" class="offline-hinweis" role="status" hidden>Keine Internetverbindung: Es lassen sich nur
+    Modelle öffnen, die offline gespeichert sind (mit Häkchen).</p>
+
+  <section class="wuerfelwahl" aria-labelledby="w-titel">
+    <h2 id="w-titel">Noch keinen Würfel?</h2>
+    <button type="button" class="textknopf" data-springe="bastelvorlagen">Bastelvorlage zum Ausdrucken</button>
+  </section>
+
+  <section class="filter" aria-label="Modelle suchen und filtern"></section>
+
+  <p class="anzahl" role="status" aria-live="polite"></p>
+  <ul class="kacheln" aria-label="Modelle"></ul>
+  <div class="nichts" hidden>
+    <p>Zu dieser Auswahl gibt es kein Modell.</p>
+    <button type="button" class="knopf">Alle Modelle zeigen</button>
+  </div>
+
+  <section class="karte eigenes" aria-labelledby="e-titel">
+    <h2 id="e-titel">Eigenes Modell</h2>
+    <p>Du hast selbst eine 3D-Datei im Format <strong>GLB</strong>? Öffne sie hier und setze sie auf den
+      Würfel. Die Datei bleibt auf diesem Gerät, nichts wird hochgeladen.</p>
+    <p class="fehlermeldung datei-fehler" role="alert" hidden></p>
+    <button type="button" id="eigenes-oeffnen" class="knopf gross zweit" data-symbol="datei"><span>Eigenes Modell öffnen</span></button>
+    <input type="file" id="eigene-datei" class="nur-vorlesen" tabindex="-1" aria-hidden="true">
+    <p class="mehr-modelle"><a href="#/modelle-finden">Wo finde ich weitere Modelle?</a></p>
+  </section>
+
+  <section class="karte" id="bastelvorlagen" aria-labelledby="b-titel">
+    <h2 id="b-titel">Bastelvorlagen für den Würfel</h2>
+    <ul class="links">
+      <li><a href="print/wuerfelwelt-wuerfel.pdf" download>WürfelWelt-Würfel (5,4 cm)</a></li>
+      <li><a href="print/wuerfelwelt-wuerfel-gross.pdf" download>WürfelWelt-Würfel, größer (6,4 cm)</a></li>
+    </ul>
+    <p>Auf festes Papier drucken, ausschneiden, falten und kleben. Die App erkennt den Würfel von selbst.</p>
+  </section>
+
+  <footer class="fuss">
+    <p class="fuss-links"><a href="#/einstellungen">Einstellungen</a> <a href="#/modelle-finden">Mehr Modelle finden</a> <a href="#/lizenzen">Quellen und Lizenzen</a>
+      <a href="#/datenschutz">Datenschutz</a> <a href="#/impressum">Impressum</a></p>
+    <p>Das Kamerabild wird nur auf diesem Gerät verarbeitet und nicht übertragen. Fotos und eigene
+      Modelle bleiben auf diesem Gerät.</p>
+    <p class="klein" id="debug-link"></p>
+  </footer>
+</main>
+
+<!-- ===== Modellseite (wird von js/app/modellseite.js gefüllt) ===== -->
+<main id="modell" class="seite modellseite" hidden></main>
+
+<!-- ===== Quellen und Lizenzen (wird von js/app/lizenzen.js gefüllt) ===== -->
+<main id="lizenzen" class="seite lizenzseite" hidden></main>
+
+<!-- ===== Einstellungen (js/app/einstellungen.js) ===== -->
+<main id="einstellungen" class="seite textseite einstellungsseite" hidden></main>
+
+<!-- ===== Datenschutz, Impressum (Text aus texte/*.html, js/app/textseite.js) ===== -->
+<main id="text" class="seite textseite" hidden></main>
+
+<!-- ===== AR-Ansicht ===== -->
+<div id="ar" hidden></div>
+
+<noscript><p>Für diese App muss JavaScript eingeschaltet sein.</p></noscript>
+</body>
+</html>

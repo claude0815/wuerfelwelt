@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>WürfelWelt</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63d4"/><stop offset="1" stop-color="#1849a9"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <g transform="translate(256 282)">
+  <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
+    <path d="M0-150 130-75 0 0-130-75Z" fill="#ffd23f"/>
+    <path d="M-130-75 0 0V150L-130 75Z" fill="#ee4266"/>
+    <path d="M0 0 130-75V75L0 150Z" fill="#2ec4b6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="-66" cy="44" r="20"/>
+    <path d="M64 30 92 78H36Z"/>
+    <path d="M0-98 12-75 0-52-12-75Z"/>
+  </g></g>
+  <g fill="#fff">
+    <path d="M392 92 402 118 428 128 402 138 392 164 382 138 356 128 382 118Z"/>
+    <path d="M118 108 124 123 139 129 124 135 118 150 112 135 97 129 112 123Z" opacity=".8"/>
+  </g>
+</svg>
