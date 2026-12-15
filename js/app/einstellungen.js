@@ -120,8 +120,8 @@ export class EinstellungsSeite {
         <ul class="links">
           <li><a href="#/modelle-finden">Mehr Modelle finden</a></li>
           <li><a href="#/lizenzen">Quellen und Lizenzen</a></li>
-          <li><a href="#/datenschutz">Datenschutz</a></li>
-          <li><a href="#/impressum">Impressum</a></li>
+          <li><a href="https://svscoding.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></li>
+          <li><a href="https://svscoding.de/impressum/" target="_blank" rel="noopener">Impressum</a></li>
         </ul>
       </section>`;
 

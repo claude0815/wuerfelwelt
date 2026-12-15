@@ -154,7 +154,7 @@ Ohne `?debug` öffnen, damit die Ansicht so aussieht wie für die Kinder.
    Modelle bleiben erhalten.
 6. **Einstellungen:** Bastelvorlagen,
    **Alle gespeicherten Modelle löschen** (Häkchen verschwinden), Links zu Quellen und Lizenzen,
-   Datenschutz und Impressum (beide noch als gelb markierte Vorlage).
+   Datenschutz und Impressum (öffnen die zentralen Seiten in einem neuen Tab).
 
 ## Was testen? (Version 0.6)
 

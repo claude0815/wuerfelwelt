@@ -17,9 +17,6 @@ das iPad (Safari). Man hält einen gebastelten Würfel vor die Kamera, und an se
 > (bleiben auf dem Gerät); die Seite „Mehr Modelle finden“ nennt Quellen dafür. Als App installierbar und
 > offline nutzbar. Was die App können soll, steht in [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md).
 
-> **Vor der Veröffentlichung ausfüllen:** `texte/datenschutz.html` und `texte/impressum.html` sind
-> Vorlagen mit gelb markierten Platzhaltern (siehe [Datenschutz und Impressum](#datenschutz-und-impressum)).
-
 ## Ausprobieren
 
 - **Neues Modell aufnehmen:** Schritt-für-Schritt-Anleitung für Lehrkräfte in
@@ -70,33 +67,23 @@ Zum Testen ohne Service Worker: `?nosw` an die Adresse hängen (meldet ihn ab).
 ## Datenschutz und Impressum
 
 Die App sammelt keine Daten: keine Cookies, keine Analyse, keine fremden Server, das Kamerabild bleibt
-auf dem Gerät. Trotzdem brauchen Seiten im Internet meist einen Datenschutzhinweis und oft ein
-Impressum. Dafür gibt es zwei **Vorlagen mit Platzhaltern**, die der Betreiber der Seite (z. B. die
-Schule) ausfüllen muss:
+auf dem Gerät. Impressum und Datenschutzhinweis liegen zentral im Repo `startseite`. Die App verlinkt sie in
+der Fußzeile und unter **Einstellungen → Über diese App**. Was die App auf dem Gerät speichert, steht dort im
+Eintrag für WürfelWelt. Ändert sich daran etwas (neuer Speicher, neue Geräte-Schnittstelle), muss der Eintrag
+`datenschutz` in `projekte.json` im Repo `startseite` angepasst werden.
 
-- [`texte/datenschutz.html`](texte/datenschutz.html) – in der App unter „Datenschutz“
-- [`texte/impressum.html`](texte/impressum.html) – in der App unter „Impressum“
-
-Alles in `<mark class="platzhalter">[…]</mark>` ersetzen und die Markierung entfernen. Solange noch
-ein Platzhalter im Text steht, zeigt die App oben „Vorlage – noch nicht ausgefüllt“. Die Datei lässt
-sich auch direkt auf GitHub im Browser bearbeiten.
-
-Zu beachten: **GitHub verarbeitet als Hoster beim Aufruf Zugriffsdaten** (z. B. IP-Adresse, Zeitpunkt,
-abgerufene Datei), auf die wir keinen Einfluss haben; GitHub ist ein US-Unternehmen. Die Vorlage enthält dazu
-einen Abschnitt. Die Vorlagen sind keine Rechtsberatung – im Zweifel die bzw. den Datenschutzbeauftragten der
-Schule fragen.
-
-Die Seiten enthalten `noindex`: Suchmaschinen sollen sie nicht in ihre Ergebnisse aufnehmen.
+Die Seiten enthalten `noindex`: Suchmaschinen sollen sie nicht in ihre Ergebnisse aufnehmen. `robots.txt` lässt
+Suchmaschinen trotzdem zu (nur so sehen sie das `noindex`) und sperrt KI-Trainings-Crawler aus.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html`, `css/`, `js/main.js` | App (Seitenwechsel über `#/`, `#/modell/<id>`, `#/lizenzen`, `#/eigenes`, `#/einstellungen`, `#/datenschutz`, `#/impressum`) |
+| `index.html`, `css/`, `js/main.js` | App (Seitenwechsel über `#/`, `#/modell/<id>`, `#/lizenzen`, `#/eigenes`, `#/einstellungen`, `#/modelle-finden`) |
 | `js/app/` | Katalog-Startseite, Modellseite, Quellen & Lizenzen, eigenes Modell, QR-Codes, Einstellungen, Offline-Speicher, Update-Hinweis |
 | `sw.js`, `manifest.webmanifest` | Service Worker (offline) und Web-App-Manifest (Installation) |
 | `icons/` | App-Symbol und iPad-Startbildschirme (eigene Grafik, CC0; `npm run symbole` erzeugt sie neu) |
-| `texte/` | Datenschutzhinweis und Impressum (Vorlagen, **ausfüllen!**) |
+| `texte/` | Textseiten der App („Mehr Modelle finden“) |
 | `js/ar/` | AR-Kern: Kamera, Würfel-Tracking, Lageschätzung, Darstellung, Debug-Anzeige |
 | `config.js` | Name, Farben, Fächer und Stufen, Würfeldefinitionen, AR-Einstellungen |
 | `catalog.json` | Modellkatalog: Titel, Kurztext, Datei, Quelle, Urheber, Lizenz je Modell |

@@ -6,8 +6,6 @@
 //   #/lizenzen         Quellen & Lizenzen
 //   #/eigenes          eigenes Modell (GLB vom Gerät, nur solange die Seite offen ist)
 //   #/einstellungen    Einstellungen (#/einstellungen/offline springt zum Offline-Speicher)
-//   #/datenschutz      Datenschutzhinweis (Text in texte/datenschutz.html)
-//   #/impressum        Impressum (Text in texte/impressum.html)
 //   #/modelle-finden   Linksammlung: wo es weitere kostenlose Modelle gibt (texte/modelle-finden.html)
 //   #/ar               AR-Ansicht (nur nach Tippen erreichbar, weil die Kamera eine Geste braucht)
 //
