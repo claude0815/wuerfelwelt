@@ -128,6 +128,13 @@ h1:focus-visible { outline: 3px solid #ffb000; }
 }
 .karte h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
 .links { padding-left: 1.2rem; line-height: 2.2; margin: 0; }
+/* Mini-Anleitung „Als App auf dem iPad“ unter den Bastelvorlagen; in der installierten App unnötig */
+.installieren { margin-top: 1rem; padding-top: .75rem; border-top: 2px solid var(--rand); font-size: .95rem; }
+.installieren h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.installieren ol { margin: 0 0 .5rem; padding-left: 1.4rem; line-height: 1.6; }
+.installieren p { margin: 0; }
+.inline-symbol svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+.als-app .installieren { display: none; }
 
 .knopf {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;

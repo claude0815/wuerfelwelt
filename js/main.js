@@ -40,6 +40,8 @@ document.title = CONFIG.name;
 document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = CONFIG[el.dataset.text]; });
 document.documentElement.style.setProperty('--primaer', CONFIG.farben.primaer);
 document.querySelectorAll('[data-symbol]').forEach((el) => { el.insertAdjacentHTML('afterbegin', symbol(el.dataset.symbol)); });
+// Läuft als App vom Home-Bildschirm? Dann braucht es z. B. die Anleitung zum Installieren nicht.
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('als-app');
 
 const seiten = {
   katalog: document.getElementById('katalog'),
