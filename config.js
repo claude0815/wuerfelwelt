@@ -9,7 +9,7 @@ export const CONFIG = {
   untertitel: '3D-Modelle zum In-die-Hand-Nehmen',
 
   // Version: bei jeder Veröffentlichung erhöhen (wird auch vom Service Worker genutzt)
-  version: '0.8.0',
+  version: '0.9.0',
 
   farben: {
     primaer: '#1849a9',
