@@ -19,12 +19,13 @@
 //   --blick 30,15        Blickrichtung für das Vorschaubild (Drehung, Neigung in Grad)
 //   --info               nur anzeigen, was in der Datei steckt (Größe, Dreiecke, Texturen,
 //                        Animationen); es wird nichts gespeichert. --id und --fach sind dann nicht nötig.
+//   --schicht 2          Modell mit Schichten: das Vorschaubild zeigt diese Schicht (Eintrag muss in catalog.json stehen)
 //   --nur-vorschau       nur das Vorschaubild neu erzeugen (Modell liegt schon in models/)
 //   --ohne-vorschau      kein Vorschaubild erzeugen
 //
 // Ausführliche Anleitung: docs/MODELL-HINZUFUEGEN.md
 
-import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { ROOT, openPage } from './lib/browser.mjs';
@@ -282,7 +283,9 @@ async function verkleinern() {
   if (fasseAnimationenZusammen(doc)) console.log(`${anzahl} Animationen bewegen verschiedene Teile: zu einer zusammengefasst.`);
 
   const schritte = [
-    fn.dedup(),
+    // Gleiche Materialien mit verschiedenen Namen nicht zusammenlegen: Modelle mit Schichten
+    // (catalog.json, „schichten“) blenden Teile über den Materialnamen ein und aus.
+    fn.dedup({ keepUniqueNames: true }),
     fn.instance({ min: 5 }),
     ...(vorher.erweiterungen.includes('KHR_materials_pbrSpecularGlossiness') ? [fn.metalRough()] : []),
     fn.flatten(),
@@ -338,8 +341,16 @@ async function vorschau() {
   const sharp = require('sharp');
   const groesse = 512;
   const rand = 24; // Abstand des Modells zum Bildrand
+  let zeigen = '';
+  if (opt.schicht) {
+    const katalog = JSON.parse(readFileSync(join(ROOT, 'catalog.json'), 'utf8'));
+    const schicht = katalog.modelle.find((m) => m.id === id)?.schichten?.[Number(opt.schicht) - 1];
+    if (!schicht) hilfe(`--schicht ${opt.schicht}: In catalog.json hat „${id}“ keine solche Schicht.`);
+    zeigen = `&zeigen=${encodeURIComponent(schicht.zeigen.join(','))}`;
+    console.log(`  Schicht ${opt.schicht}: ${schicht.name}`);
+  }
   const seite = await openPage(
-    `tools/vorschau/vorschau.html?datei=${encodeURIComponent(relZiel)}&groesse=${groesse * 2}&blick=${encodeURIComponent(opt.blick)}`,
+    `tools/vorschau/vorschau.html?datei=${encodeURIComponent(relZiel)}&groesse=${groesse * 2}&blick=${encodeURIComponent(opt.blick)}${zeigen}`,
     { viewport: { width: groesse * 2, height: groesse * 2 } },
   );
   try {

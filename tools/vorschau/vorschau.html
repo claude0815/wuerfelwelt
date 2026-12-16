@@ -17,6 +17,8 @@ const p = new URLSearchParams(location.search);
 const datei = p.get('datei');
 const groesse = Number(p.get('groesse') || 512);
 const [gier, neigung] = (p.get('blick') || '30,15').split(',').map(Number);
+// Modelle mit Schichten: nur diese Materialien zeigen (Komma-getrennt)
+const zeigen = p.get('zeigen') ? new Set(p.get('zeigen').split(',')) : null;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -47,9 +49,14 @@ try {
     mixer.clipAction(gltf.animations[0]).play();
     mixer.update(Math.min(0.5, gltf.animations[0].duration / 3));
   }
+  if (zeigen) {
+    modell.traverse((o) => {
+      if (o.isMesh) o.visible = [].concat(o.material).some((m) => zeigen.has(m.name));
+    });
+  }
   szene.add(modell);
   modell.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(modell);
+  const box = new THREE.Box3().setFromObject(modell, true);
   const mitte = box.getCenter(new THREE.Vector3());
   const kugel = box.getBoundingSphere(new THREE.Sphere());
 

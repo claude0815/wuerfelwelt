@@ -11,6 +11,7 @@
 //   – Lizenz aus der erlaubten Liste (docs/ANFORDERUNGEN.md, Lizenzregeln)
 //   – Modell lädt nichts aus dem Internet nach, Texturen höchstens 2048 px
 //   – Gesamtgröße aller Modelle höchstens 300 MB
+//   – Schichten: jede Schicht hat einen Namen, und alle Materialien unter "zeigen" gibt es im Modell
 //   – Dateien im Ordner models/, die nicht im Katalog stehen
 //   – Offline-Dateiliste in sw.js aktuell (sonst: npm run offline)
 
@@ -73,6 +74,7 @@ async function glbInfo(pfad) {
     externe: [...(json.buffers || []), ...(json.images || [])].filter((x) => x.uri !== undefined && !x.uri.startsWith('data:')).map((x) => x.uri),
     bilder,
     erweiterungen: json.extensionsRequired || [],
+    materialien: (json.materials || []).map((x) => x.name ?? ''),
   };
 }
 
@@ -131,6 +133,21 @@ for (const [nr, m] of katalog.modelle.entries()) {
     else if (!ERLAUBT.some((r) => r.test(m.lizenz))) f(wo, `Lizenz "${m.lizenz}" ist nicht in der erlaubten Liste (CC0, gemeinfrei, CC BY x.0, CC BY-SA x.0, NASA-Nutzungsbedingungen)`);
   }
 
+  if (m.schichten !== undefined) {
+    if (!Array.isArray(m.schichten) || m.schichten.length < 2) f(wo, '"schichten" muss eine Liste mit mindestens zwei Schichten sein');
+    else {
+      for (const [i, s] of m.schichten.entries()) {
+        const wos = `${wo}, Schicht ${i + 1}`;
+        if (typeof s !== 'object' || !s) { f(wos, 'ist kein gültiger Eintrag'); continue; }
+        if (leer(s.name) || typeof s.name !== 'string') f(wos, 'Feld "name" fehlt oder ist leer');
+        if (s.text !== undefined && typeof s.text !== 'string') f(wos, '"text" muss ein Text sein');
+        if (!Array.isArray(s.zeigen) || s.zeigen.length === 0 || !s.zeigen.every((x) => typeof x === 'string' && x)) {
+          f(wos, '"zeigen" muss eine Liste mit Materialnamen sein, z. B. ["lederhaut", "iris"]');
+        }
+      }
+    }
+  }
+
   if (m.wuerfel !== undefined) {
     const wf = m.wuerfel;
     if (typeof wf !== 'object' || !wf) f(wo, '"wuerfel" muss ein Objekt sein');
@@ -161,6 +178,16 @@ for (const [nr, m] of katalog.modelle.entries()) {
         if (info.erweiterungen.includes('KHR_draco_mesh_compression')) w(wo, 'Modell ist mit Draco komprimiert; npm run modell nutzt Meshopt (lädt schneller)');
         if (m.animation === true && info.animationen === 0) w(wo, '"animation" ist true, aber das Modell hat keine Animation');
         if (m.animation === false && info.animationen > 0) w(wo, '"animation" ist false, aber das Modell hat eine Animation (sie wird trotzdem abgespielt)');
+        if (Array.isArray(m.schichten)) {
+          const vorhanden = new Set(info.materialien);
+          const gezeigt = new Set(m.schichten.flatMap((s) => (Array.isArray(s?.zeigen) ? s.zeigen : [])));
+          const fehlen = [...gezeigt].filter((x) => !vorhanden.has(x));
+          if (fehlen.length) f(wo, `Schichten nennen Materialien, die es im Modell nicht gibt: ${fehlen.join(', ')}`);
+          const doppelt = info.materialien.filter((x, i, a) => a.indexOf(x) !== i);
+          if (doppelt.length) f(wo, `Materialnamen kommen im Modell doppelt vor (${[...new Set(doppelt)].join(', ')}); Schichten brauchen eindeutige Namen`);
+          const nie = info.materialien.filter((x) => !gezeigt.has(x));
+          if (nie.length) w(wo, `Diese Materialien zeigt keine Schicht: ${nie.join(', ')}`);
+        }
       } catch (e) {
         f(wo, `Modelldatei ist beschädigt oder keine GLB-Datei (${e.message})`);
       }

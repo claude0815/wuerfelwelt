@@ -23,6 +23,7 @@ const pfade = {
   einstellungen: '<path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/>',
   offline: '<path d="M7 18.5A4.5 4.5 0 0 1 6.5 9.6 6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 10Z"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/>',
   haken: '<path d="M5 12.5 10 17.5 19 7"/>',
+  schichten: '<path d="M12 3.5 21 8l-9 4.5L3 8Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/>',
   bild: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.75"/><path d="m4 17.5 5-5 3.5 3.5 2.5-2.5 5 4.5"/>',
   'bild-aus': '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4 17.5 5-5 3.5 3.5 2.5-2.5 5 4.5"/><path d="M3 3.5 21 20.5"/>',
   datei: '<path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5Z"/><path d="M13.5 3.5v5h5M12 17v-5.5M9.5 14 12 11.5l2.5 2.5"/>',

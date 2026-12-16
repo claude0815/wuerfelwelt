@@ -18,6 +18,7 @@ import { CONFIG } from '../../config.js';
 import { CubeTracker } from './cube-tracker.js';
 import { starteKamera, stoppeKamera, kameraLaeuft, KameraFehler } from './camera.js';
 import { loadGLB, fitToCube, zoomeModell, deckendeGroesse, disposeObject } from './model-loader.js';
+import { hatSchichten, gewaehlteSchicht, merkeSchicht, zeigeSchichtThree } from '../app/schichten.js';
 import { DebugPanel } from './debug-panel.js';
 import { symbol } from '../app/symbole.js';
 import { esc } from '../app/katalog.js';
@@ -146,6 +147,11 @@ export class ARView {
       </div>
       <button type="button" class="ar-knopf ar-pfeil links" data-a="vorher" hidden>${symbol('zurueck')}</button>
       <button type="button" class="ar-knopf ar-pfeil rechts" data-a="weiter" hidden>${symbol('weiter')}</button>
+      <div class="ar-schichten" role="group" aria-label="Schichten" hidden>
+        <button type="button" class="ar-knopf" data-a="schicht-zurueck" aria-label="Vorige Schicht">${symbol('zurueck')}</button>
+        <p class="ar-schicht-name" aria-live="polite"><strong></strong><small></small></p>
+        <button type="button" class="ar-knopf" data-a="schicht-weiter" aria-label="Nächste Schicht">${symbol('weiter')}</button>
+      </div>
       <div class="ar-unten">
         <button type="button" class="ar-knopf" data-a="kleiner" aria-label="Modell verkleinern">${symbol('minus')}</button>
         <button type="button" class="ar-knopf ar-ausloeser" data-a="foto" aria-label="Foto aufnehmen">${symbol('kamera')}</button>
@@ -175,6 +181,8 @@ export class ARView {
     this.zoomAnzeige = $('.ar-zoomanzeige');
     this.blitz = $('.ar-blitz');
     this.fotoDialog = $('.ar-foto');
+    this.schichtLeiste = $('.ar-schichten');
+    this.schicht = 0;
     this.knopf = (a) => this.root.querySelector(`[data-a="${a}"]`);
     this.video.addEventListener('resize', () => this._layout(true)); // Hoch-/Querformat gewechselt
 
@@ -188,6 +196,8 @@ export class ARView {
       else if (a === 'weiter') this.wechsle(1);
       else if (a === 'kleiner') this.setZoom(this.zoom / this._zoomOpt().schritt);
       else if (a === 'groesser') this.setZoom(this.zoom * this._zoomOpt().schritt);
+      else if (a === 'schicht-zurueck') this.setSchicht(this.schicht - 1);
+      else if (a === 'schicht-weiter') this.setSchicht(this.schicht + 1);
       else if (a === 'foto') this.fotoAufnehmen();
       else if (a === 'sichern') this._fotoSichern();
       else if (a === 'verwerfen') this._fotoSchliessen();
@@ -431,6 +441,8 @@ export class ARView {
   /** Modell wechseln; das alte wird vollständig freigegeben. */
   async setModell(eintrag) {
     this.eintrag = eintrag;
+    this.schicht = hatSchichten(eintrag) ? gewaehlteSchicht(eintrag) : 0;
+    this._schichtAnzeige();
     this._infoText();
     this._titel(true);
     if (!eintrag) return;
@@ -445,7 +457,10 @@ export class ARView {
     if (this.eintrag !== eintrag || !this.offen) { disposeObject(scene); return; }
     this._entferneModell();
     const huelle = fitToCube(scene, eintrag.wuerfel, 1, this.opt.modellPlatz);
+    // Größe immer mit der ersten (äußersten) Schicht ausrechnen, dann die gewählte zeigen
+    if (hatSchichten(eintrag)) zeigeSchichtThree(huelle, eintrag.schichten[0]);
     huelle.userData.platzierung.grund = this._grundgroesse(eintrag, huelle);
+    if (hatSchichten(eintrag)) zeigeSchichtThree(huelle, eintrag.schichten[this.schicht]);
     zoomeModell(huelle, this.zoom);
     this.anker.add(huelle);
     this.modell = huelle;
@@ -528,6 +543,29 @@ export class ARView {
     }
   }
 
+  /** Schicht wählen (bei Modellen mit Schichten); läuft am Ende nicht im Kreis */
+  setSchicht(i) {
+    const e = this.eintrag;
+    if (!hatSchichten(e)) return;
+    this.schicht = Math.max(0, Math.min(e.schichten.length - 1, i));
+    merkeSchicht(e, this.schicht);
+    if (this.modell) zeigeSchichtThree(this.modell, e.schichten[this.schicht]);
+    this._schichtAnzeige();
+    this._infoText();
+  }
+
+  _schichtAnzeige() {
+    const e = this.eintrag;
+    const an = hatSchichten(e);
+    this.schichtLeiste.hidden = !an;
+    if (!an) return;
+    const n = e.schichten.length;
+    this.schichtLeiste.querySelector('strong').textContent = e.schichten[this.schicht].name;
+    this.schichtLeiste.querySelector('small').textContent = `Schicht ${this.schicht + 1} von ${n}`;
+    this.knopf('schicht-zurueck').disabled = this.schicht === 0;
+    this.knopf('schicht-weiter').disabled = this.schicht === n - 1;
+  }
+
   _infoText() {
     const e = this.eintrag;
     if (!e) { this.info.innerHTML = ''; return; }
@@ -536,7 +574,9 @@ export class ARView {
       return;
     }
     const link = (url, text) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text || '–'));
+    const schicht = hatSchichten(e) ? e.schichten[this.schicht] : null;
     this.info.innerHTML = `<h2>${esc(e.titel)}</h2><p>${esc(e.kurztext)}</p>
+      ${schicht?.text ? `<p><strong>${esc(schicht.name)}:</strong> ${esc(schicht.text)}</p>` : ''}
       <dl class="klein">
         <dt>Quelle</dt><dd>${link(e.quelle_url, e.quelle)}</dd>
         <dt>Urheber</dt><dd>${esc(e.urheber || '–')}</dd>
@@ -583,6 +623,8 @@ export class ARView {
       return;
     } else if (e.key === 'ArrowLeft') this.wechsle(-1);
     else if (e.key === 'ArrowRight') this.wechsle(1);
+    else if (e.key === 'ArrowDown' && hatSchichten(this.eintrag)) this.setSchicht(this.schicht + 1);
+    else if (e.key === 'ArrowUp' && hatSchichten(this.eintrag)) this.setSchicht(this.schicht - 1);
     else if (e.key === '+' || e.key === '=') this.setZoom(this.zoom * this._zoomOpt().schritt);
     else if (e.key === '-') this.setZoom(this.zoom / this._zoomOpt().schritt);
     else return;
