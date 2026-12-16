@@ -4,6 +4,7 @@ import { esc, fachName, stufeName } from './katalog.js';
 import { symbol } from './symbole.js';
 import { qrSvg, modellAdresse } from './qr.js';
 import { offlineMoeglich, gespeicherteAdressen, istGespeichert, speichere, SpeicherVoll } from './offline.js';
+import { hatSchichten, gewaehlteSchicht, merkeSchicht, zeigeSchichtModelViewer } from './schichten.js';
 
 let modelViewerGeladen = null;
 
@@ -100,6 +101,14 @@ export class ModellSeite {
             <div slot="progress-bar" class="ladebalken"><span></span></div>
           </model-viewer>
           <p class="vorschau-hinweis">Zum Drehen wischen, mit zwei Fingern vergrößern.</p>
+          ${hatSchichten(m) ? `
+          <div class="schichten" role="group" aria-labelledby="schichten-titel">
+            <p class="schichten-titel" id="schichten-titel">${symbol('schichten')}<span>Schichten</span></p>
+            <div class="schichten-knoepfe">
+              ${m.schichten.map((s, i) => `<button type="button" class="schicht" data-schicht="${i}" aria-pressed="false">${esc(s.name)}</button>`).join('')}
+            </div>
+            <p class="schicht-text" aria-live="polite"></p>
+          </div>` : ''}
         </div>
         <div class="modell-text">
           <h1 tabindex="-1">${esc(m.titel)}</h1>
@@ -145,10 +154,29 @@ export class ModellSeite {
       mv.after(f);
     });
     raum.addEventListener('click', () => mv.activateAR());
+    if (hatSchichten(m)) this.schichtenEinrichten(m, mv);
     ladeModelViewer().catch((e) => {
       console.error(e);
       mv.replaceWith(Object.assign(document.createElement('p'), { className: 'fehlermeldung', textContent: 'Die 3D-Vorschau konnte nicht gestartet werden.' }));
     });
+  }
+
+  /** Knöpfe für die Schichten: Teile ein- und ausblenden, Text zur Schicht zeigen */
+  schichtenEinrichten(m, mv) {
+    const text = this.root.querySelector('.schicht-text');
+    const knoepfe = [...this.root.querySelectorAll('[data-schicht]')];
+    const waehle = (i) => {
+      merkeSchicht(m, i);
+      knoepfe.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      text.textContent = m.schichten[i].text || '';
+      if (mv.loaded) zeigeSchichtModelViewer(mv, m.schichten[i]);
+    };
+    this.root.querySelector('.schichten-knoepfe').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-schicht]');
+      if (b) waehle(Number(b.dataset.schicht));
+    });
+    mv.addEventListener('load', () => zeigeSchichtModelViewer(mv, m.schichten[gewaehlteSchicht(m)]));
+    waehle(gewaehlteSchicht(m));
   }
 
   /** Zeigt, ob das Modell offline gespeichert ist („Offline speichern“ bzw. Häkchen) */

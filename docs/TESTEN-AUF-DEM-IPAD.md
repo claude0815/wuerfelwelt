@@ -186,6 +186,20 @@ Ohne `?debug` öffnen, damit die Ansicht so aussieht wie für die Kinder.
    WürfelWelt-Würfel wird erkannt.
 3. **Kamerabild aus:** Wird der Würfel verloren, bleibt der Hintergrund ruhig.
 
+## Was testen? (Version 0.9)
+
+1. **Schichten auf der Modellseite:** „Auge (Schichten)“ öffnen. Unter dem 3D-Bild stehen sechs Knöpfe
+   (Augapfel, Aufgeschnitten, Aderhaut, …). Jeder Knopf zeigt eine andere Schicht, darunter steht ein kurzer Text.
+   Dasselbe mit „Auge mit Augenmuskeln“, „Herz (Schichten)“ und „Niere (Schichten)“.
+2. **Schichten in der AR-Ansicht:** Auf der Modellseite eine Schicht wählen, dann **Auf den Würfel**. Über dem
+   Auslöser steht eine Leiste mit dem Namen der Schicht und zwei Pfeilen; die gewählte Schicht ist schon
+   eingestellt. Mit den Pfeilen durchblättern. Das **i** zeigt auch den Text der Schicht. Ein Modell ohne
+   Schichten (z. B. Skelett) hat keine Leiste. Ruckelt es bei den Schichten-Modellen?
+3. **Größe:** Die Modelle sind etwas kleiner als in 0.8; der Würfel schaut an manchen Stellen hervor. Passt die
+   Größe so? (Zum Vergleich `?groessenFaktor=1` an die Adresse hängen.)
+4. **Installationshinweis:** Auf der Startseite in Safari unter „Bastelvorlagen“ steht „Als App auf dem iPad“
+   mit drei Schritten. In der installierten App (vom Home-Bildschirm) ist der Hinweis nicht zu sehen.
+
 ## Zum Nachschlagen
 
 ### Die Debug-Anzeige
@@ -230,6 +244,7 @@ Mehrere Parameter mit `&` verbinden, z. B. `?debug&proc=540&maxTrack=1`.
 | `platz=mitte` / `platz=oben` | mitte | Modell sitzt im Würfel und verdeckt ihn, oder es steht auf dem Würfel |
 | `groesse=auto` / `groesse=2` | auto | Grundgröße vor dem Zoomen: `auto` = so groß, dass der Würfel verdeckt ist (je Modell ausgerechnet); eine Zahl = feste größte Ausdehnung in Würfelkanten |
 | `maxGroesse=5` | 5 | höchste automatische Grundgröße (schlanke Modelle wie die Rakete würden sonst riesig) |
+| `groessenFaktor=0.85` | 0.85 | automatische Grundgröße danach so verkleinern (1 = Würfel ganz verdeckt) |
 | `verdecken=0` | an | nur bei `platz=oben`: der echte Würfel verdeckt keine Modellteile |
 | `sync=0` | an | Kamerabild und Modell nicht gemeinsam zeichnen (Live-Video, Modell darüber – zum Vergleich, falls es ruckelt) |
 | `vorhersage=0.8` | 0,8 | Bewegung ins nächste Bild fortschreiben (0 = aus) |

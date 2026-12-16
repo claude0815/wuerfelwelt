@@ -21,6 +21,7 @@ export function arOptionen(params = new URLSearchParams(location.search)) {
   if (params.get('groesse') === 'auto') o.modellGroesse = 'auto';
   else zahl('groesse', 'modellGroesse');
   if (params.has('maxGroesse')) o.abdecken.max = Number(params.get('maxGroesse')) || o.abdecken.max;
+  if (params.has('groessenFaktor')) o.abdecken.faktor = Number(params.get('groessenFaktor')) || o.abdecken.faktor;
   if (params.has('verdecken')) o.verdecken = params.get('verdecken') !== '0';
   zahl('maxWinkel', 'maxSeitenWinkel');
   zahl('vorhersage', 'vorhersage');

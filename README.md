@@ -10,8 +10,10 @@ das iPad (Safari). Man hält einen gebastelten Würfel vor die Kamera, und an se
 - Alle Bibliotheken liegen im Repository. Zur Laufzeit werden **keine fremden Server** angefragt.
   Das Kamerabild wird nur auf dem Gerät verarbeitet.
 
-> **Stand: Version 0.8.0.** 33 Modelle in vier Fächern, Startseite mit Filtern und Suche, Modellseite mit
-> 3D-Vorschau, „Im Raum ansehen“, Download und QR-Code, Druckseite mit QR-Karten je Fach. In der AR-Ansicht:
+> **Stand: Version 0.9.0.** 36 Modelle in vier Fächern, Startseite mit Filtern und Suche, Modellseite mit
+> 3D-Vorschau, „Im Raum ansehen“, Download und QR-Code, Druckseite mit QR-Karten je Fach. Einige Organe (Auge,
+> Auge mit Augenmuskeln, Herz, Niere) haben **Schichten**: Man öffnet sie Schale für Schale und sieht sie
+> aufgeschnitten, auf der Modellseite und in der AR-Ansicht. In der AR-Ansicht:
 > Modell im Würfel, Zoom, Wechsel innerhalb des Fachs, Infotext, Foto und ein Schalter, der das Kamerabild
 > ausblendet (der Würfel steuert das Modell dann unsichtbar weiter). Eigene GLB-Dateien lassen sich öffnen
 > (bleiben auf dem Gerät); die Seite „Mehr Modelle finden“ nennt Quellen dafür. Als App installierbar und
@@ -91,7 +93,7 @@ Suchmaschinen trotzdem zu (nur so sehen sie das `noindex`) und sperrt KI-Trainin
 | `targets/` | Erkennungsdaten des Würfels (`.mind`) |
 | `print/` | Bastelvorlagen (PDF) und Druckseite für QR-Karten (`print/qr.html`) |
 | `vendor/` | three.js, MindAR, model-viewer und qrcode-generator, lokal eingebunden (`npm run vendor` erzeugt sie neu) |
-| `tools/` | Werkzeuge für den Rechner: Erkennungsdaten, Würfelvorlage, HTTPS-Testserver, AR-Test, Export aus Z-Anatomy (`tools/z-anatomy/`, braucht Blender) |
+| `tools/` | Werkzeuge für den Rechner: Erkennungsdaten, Würfelvorlage, HTTPS-Testserver, AR-Test, Export aus Z-Anatomy (`tools/z-anatomy/`, braucht Blender), Modelle mit Schichten bauen (`tools/schichten/`) |
 | `docs/` | Anleitungen |
 
 Werkzeuge (Node.js 20 oder neuer, einmalig `npm install`):

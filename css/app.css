@@ -128,6 +128,13 @@ h1:focus-visible { outline: 3px solid #ffb000; }
 }
 .karte h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
 .links { padding-left: 1.2rem; line-height: 2.2; margin: 0; }
+/* Mini-Anleitung „Als App auf dem iPad“ unter den Bastelvorlagen; in der installierten App unnötig */
+.installieren { margin-top: 1rem; padding-top: .75rem; border-top: 2px solid var(--rand); font-size: .95rem; }
+.installieren h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.installieren ol { margin: 0 0 .5rem; padding-left: 1.4rem; line-height: 1.6; }
+.installieren p { margin: 0; }
+.inline-symbol svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+.als-app .installieren { display: none; }
 
 .knopf {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -176,6 +183,20 @@ model-viewer {
   background: var(--primaer); transition: width .2s;
 }
 .vorschau-hinweis { margin: 0; padding: .5rem 1rem .75rem; font-size: .9rem; opacity: .75; text-align: center; }
+/* Schichten („Abschalungen“) unter der 3D-Vorschau */
+.schichten { padding: .25rem 1rem 1rem; border-top: 1px solid var(--rand); background: rgba(255, 255, 255, .6); }
+.schichten-titel { display: flex; align-items: center; gap: .4rem; margin: .5rem 0; font-weight: 700; }
+.schichten-titel .symbol { width: 22px; height: 22px; }
+.schichten-knoepfe { display: flex; flex-wrap: wrap; gap: .45rem; }
+.schicht {
+  min-height: 44px; padding: .4rem .9rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--text);
+  background: #fff; border: 2px solid var(--rand);
+}
+.schicht[aria-pressed="true"] { background: var(--primaer); border-color: var(--primaer); color: var(--primaer-text, #fff); }
+.schicht:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+.schicht-text { margin: .75rem 0 0; line-height: 1.45; }
+.schicht-text:empty { display: none; }
 .modell-text h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.15; }
 .marken { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; }
 .marke {
@@ -376,6 +397,21 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .ar-pfeil.links { left: calc(.75rem + var(--sicher-links)); }
 .ar-pfeil.rechts { right: calc(.75rem + var(--sicher-rechts)); }
 
+/* Schichten in der AR-Ansicht: über den Knöpfen unten */
+.ar-schichten {
+  position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+  bottom: calc(1rem + 80px + 1rem + var(--sicher-unten));
+  display: flex; align-items: center; gap: .5rem; max-width: calc(100% - 2rem);
+}
+.ar-schichten .ar-knopf { width: 52px; height: 52px; }
+.ar-schicht-name {
+  pointer-events: none; min-width: 9rem; max-width: 22rem; text-align: center; line-height: 1.2;
+  background: rgba(0, 0, 0, .55); color: #fff; border-radius: 16px; padding: .4rem 1rem;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.ar-schicht-name strong { display: block; font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-schicht-name small { font-size: .85rem; opacity: .85; }
+
 /* Unten: Zoom − · Foto · Zoom + */
 .ar-unten {
   position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
@@ -427,6 +463,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
   font-size: 1.25rem; font-weight: 600; text-align: center; max-width: 90vw;
 }
 .ar-hinweis p { margin: 0; }
+/* Mit Schichten-Leiste rutscht der Hinweis über die Leiste */
+.ar:has(.ar-schichten:not([hidden])) .ar-hinweis { bottom: calc(2rem + 80px + 52px + 1.75rem + var(--sicher-unten)); }
 .ar-hinweis-wuerfel { width: 44px; height: 44px; perspective: 120px; flex: none; }
 .ar-hinweis-wuerfel span {
   display: block; width: 32px; height: 32px; margin: 6px;

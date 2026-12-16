@@ -35,6 +35,50 @@
       "animation": false
     },
     {
+      "id": "herz-schichten",
+      "titel": "Herz (Schichten)",
+      "fach": "biologie",
+      "stufen": ["grundschule", "sek1"],
+      "kurztext": "Das Herz schlägt in Ruhe etwa 70-mal in der Minute und pumpt dabei jedes Mal Blut in Lunge und Körper. Blau ist die rechte, rot die linke Herzhälfte. Mit „Schichten“ schneidest du das Herz auf und siehst Vorhöfe, Kammern und Herzklappen.",
+      "datei": "models/biologie/herz-schichten.glb",
+      "vorschau": "models/biologie/herz-schichten.webp",
+      "quelle": "NIH 3D",
+      "quelle_url": "https://3d.nih.gov/entries/3DPX-021000",
+      "urheber": "Human Reference Atlas (HRA), nach Daten des Visible Human Project der National Library of Medicine",
+      "lizenz": "CC BY 4.0",
+      "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+      "bearbeitung": "Für WürfelWelt neu eingefärbt (rechte Herzhälfte blau, linke rot), vereinfacht, um einen Vierkammerschnitt ergänzt und komprimiert",
+      "schichten": [
+        {
+          "name": "Herz",
+          "text": "Das Herz ist ein Hohlmuskel, etwa so groß wie eine Faust. Die rechte Hälfte (blau) pumpt sauerstoffarmes Blut zur Lunge, die linke Hälfte (rot) sauerstoffreiches Blut in den Körper. Die Öffnungen oben führen zu den großen Blutgefäßen.",
+          "zeigen": ["vorhof-rechts", "kammer-rechts", "trikuspidalklappe", "pulmonalklappe", "papillarmuskeln-rechts", "vorhof-links", "kammer-links", "mitralklappe", "aortenklappe", "papillarmuskeln-links", "scheidewand"]
+        },
+        {
+          "name": "Aufgeschnitten",
+          "text": "Der vordere Teil ist weggeschnitten. Man sieht die vier Räume: oben zwei Vorhöfe, unten zwei Kammern. Die Scheidewand trennt die rechte von der linken Hälfte. Die Wand der linken Kammer ist am dicksten, denn sie pumpt das Blut durch den ganzen Körper.",
+          "zeigen": ["vorhof-rechts-schnitt", "kammer-rechts-schnitt", "trikuspidalklappe", "pulmonalklappe", "papillarmuskeln-rechts-schnitt", "vorhof-links-schnitt", "kammer-links-schnitt", "mitralklappe", "aortenklappe", "papillarmuskeln-links-schnitt", "scheidewand-schnitt"]
+        },
+        {
+          "name": "Rechte Herzhälfte",
+          "text": "Lungenkreislauf: Sauerstoffarmes Blut aus dem Körper kommt in den rechten Vorhof. Durch die Trikuspidalklappe gelangt es in die rechte Kammer. Sie pumpt es durch die Pulmonalklappe zur Lunge.",
+          "zeigen": ["vorhof-rechts-schnitt", "kammer-rechts-schnitt", "trikuspidalklappe", "pulmonalklappe", "papillarmuskeln-rechts-schnitt", "scheidewand-schnitt"]
+        },
+        {
+          "name": "Linke Herzhälfte",
+          "text": "Körperkreislauf: Sauerstoffreiches Blut aus der Lunge kommt in den linken Vorhof. Durch die Mitralklappe gelangt es in die linke Kammer. Sie pumpt es durch die Aortenklappe in die Hauptschlagader und damit in den ganzen Körper.",
+          "zeigen": ["vorhof-links-schnitt", "kammer-links-schnitt", "mitralklappe", "aortenklappe", "papillarmuskeln-links-schnitt", "scheidewand-schnitt"]
+        },
+        {
+          "name": "Herzklappen",
+          "text": "Die Herzklappen arbeiten wie Ventile: Das Blut fließt nur in eine Richtung. Die Segelklappen (Trikuspidal- und Mitralklappe) sind über Sehnenfäden an den Papillarmuskeln befestigt. Die Taschenklappen (Pulmonal- und Aortenklappe) sitzen am Ausgang der Kammern.",
+          "zeigen": ["trikuspidalklappe", "mitralklappe", "pulmonalklappe", "aortenklappe", "papillarmuskeln-rechts", "papillarmuskeln-links"]
+        }
+      ],
+      "wuerfel": { "skalierung": 1.0, "rotation": [0, 0, 0], "hoehe": 0.0 },
+      "animation": false
+    },
+    {
       "id": "schaedel-augen",
       "titel": "Schädel mit Augen",
       "fach": "biologie",
@@ -87,10 +131,10 @@
     },
     {
       "id": "auge",
-      "titel": "Auge",
+      "titel": "Auge (Schichten)",
       "fach": "biologie",
       "stufen": ["grundschule", "sek1"],
-      "kurztext": "Das Auge ist eine Kugel von etwa 2,5 cm Durchmesser. Durch die Pupille in der Mitte fällt Licht hinein. Die Linse dahinter bündelt das Licht, sodass auf der Netzhaut ein Bild entsteht. Die Regenbogenhaut (Iris) macht die Pupille größer oder kleiner.",
+      "kurztext": "Das Auge ist eine Kugel von etwa 2,5 cm Durchmesser. Licht fällt durch Hornhaut und Pupille, die Linse bündelt es, und auf der Netzhaut entsteht ein Bild. Mit „Schichten“ kannst du das Auge Schale für Schale öffnen.",
       "datei": "models/biologie/auge.glb",
       "vorschau": "models/biologie/auge.webp",
       "quelle": "NIH 3D",
@@ -98,7 +142,78 @@
       "urheber": "Human Reference Atlas (HRA), nach Daten des Visible Human Project der National Library of Medicine",
       "lizenz": "CC BY 4.0",
       "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
-      "bearbeitung": "Für WürfelWelt vereinfacht (100.000 statt 346.000 Dreiecke) und komprimiert",
+      "bearbeitung": "Für WürfelWelt neu eingefärbt (je Schicht eine Farbe), ohne Bindehaut, vereinfacht (etwa 160.000 statt 346.000 Dreiecke), um eine aufgeschnittene Fassung ergänzt und komprimiert",
+      "schichten": [
+        {
+          "name": "Augapfel",
+          "text": "Außen schützt die weiße Lederhaut das Auge. Vorne wölbt sie sich zur durchsichtigen Hornhaut. Dahinter liegt die Regenbogenhaut (Iris) mit der Pupille.",
+          "zeigen": ["lederhaut", "hornhaut", "kammerwasser", "iris", "pupille"]
+        },
+        {
+          "name": "Aufgeschnitten",
+          "text": "Ein Viertel ist herausgeschnitten. Die Wand des Auges hat drei Schichten: außen die Lederhaut, dann die Aderhaut, innen die Netzhaut. Innen liegen Linse und Glaskörper.",
+          "zeigen": ["lederhaut-schnitt", "hornhaut-schnitt", "kammerwasser-schnitt", "schlemm-kanal-schnitt", "iris-schnitt", "linse-schnitt", "zonulafasern-schnitt", "ziliarkoerper-schnitt", "aderhaut-schnitt", "netzhaut-schnitt", "gelber-fleck-schnitt", "blinder-fleck", "glaskoerper-schnitt"]
+        },
+        {
+          "name": "Aderhaut",
+          "text": "Ohne Lederhaut und Hornhaut: Die Aderhaut ist voller Blutgefäße und versorgt die Netzhaut. Vorne geht sie in den Ziliarkörper und die Iris über.",
+          "zeigen": ["aderhaut", "ziliarkoerper", "iris", "linse", "zonulafasern"]
+        },
+        {
+          "name": "Netzhaut",
+          "text": "Ohne Aderhaut: Die Netzhaut enthält die Sehzellen. Im gelben Fleck sieht man am schärfsten. Am blinden Fleck verlässt der Sehnerv das Auge, dort gibt es keine Sehzellen.",
+          "zeigen": ["netzhaut", "gelber-fleck", "blinder-fleck", "ziliarkoerper", "iris", "linse", "zonulafasern"]
+        },
+        {
+          "name": "Glaskörper und Linse",
+          "text": "Ohne Netzhaut: Der Glaskörper ist ein durchsichtiges Gel und füllt das Auge aus. Vorne sitzt die Linse.",
+          "zeigen": ["glaskoerper", "linse", "zonulafasern", "ziliarkoerper", "iris"]
+        },
+        {
+          "name": "Linse",
+          "text": "Die Linse hängt an feinen Fasern (Zonulafasern) am Ziliarkörper. Sein Muskel verändert die Form der Linse. So stellt das Auge scharf.",
+          "zeigen": ["linse", "zonulafasern", "ziliarkoerper"]
+        }
+      ],
+      "wuerfel": { "skalierung": 1.0, "rotation": [0, 0, 0], "hoehe": 0.0 },
+      "animation": false
+    },
+    {
+      "id": "auge-muskeln",
+      "titel": "Auge mit Augenmuskeln (Schichten)",
+      "fach": "biologie",
+      "stufen": ["grundschule", "sek1"],
+      "kurztext": "Sechs Muskeln drehen jedes Auge in alle Richtungen, ein siebter hebt das Augenlid. Hinten verlässt der Sehnerv das Auge, oben außen liegt die Tränendrüse. Mit „Schichten“ nimmst du Muskeln und Tränenapparat ab und schneidest den Augapfel auf.",
+      "datei": "models/biologie/auge-muskeln.glb",
+      "vorschau": "models/biologie/auge-muskeln.webp",
+      "quelle": "Z-Anatomy – The libre 3D atlas of anatomy",
+      "quelle_url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+      "urheber": "Gauthier Kervyn und Marcin Zielinski (Z-Anatomy), auf Grundlage von BodyParts3D (Kousaku Okubo, Database Center for Life Science)",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "bearbeitung": "Für WürfelWelt das linke Auge mit Augenmuskeln, Sehnerv und Tränenapparat aus der Blender-Datei von Z-Anatomy herausgelöst, eigene Farben, um eine aufgeschnittene Fassung ergänzt und komprimiert. Diese bearbeitete Fassung steht ebenfalls unter CC BY-SA 4.0.",
+      "schichten": [
+        {
+          "name": "Muskeln und Tränendrüse",
+          "text": "Das Auge liegt in der Augenhöhle. Muskeln bewegen es, der Lidheber hebt das obere Augenlid. Die Tränendrüse bildet Tränenflüssigkeit. Sie fließt über die Tränenwege in die Nase ab.",
+          "zeigen": ["lederhaut", "hornhaut", "vorderkammer", "iris", "augenmuskel", "lidheber", "sehne", "sehnerv", "traenendruese", "traenenwege"]
+        },
+        {
+          "name": "Augenmuskeln",
+          "text": "Vier gerade und zwei schräge Muskeln drehen das Auge nach oben, unten, links und rechts. Der obere schräge Muskel läuft über eine kleine Rolle aus Knorpel.",
+          "zeigen": ["lederhaut", "hornhaut", "vorderkammer", "iris", "augenmuskel", "sehne", "sehnerv"]
+        },
+        {
+          "name": "Augapfel mit Sehnerv",
+          "text": "Der Sehnerv verlässt das Auge hinten. Er leitet die Signale der Netzhaut zum Gehirn.",
+          "zeigen": ["lederhaut", "hornhaut", "vorderkammer", "iris", "sehnerv"]
+        },
+        {
+          "name": "Aufgeschnitten",
+          "text": "Ein Viertel ist herausgeschnitten: außen die Lederhaut, innen die Netzhaut, in der Mitte der Glaskörper und vorne die Linse.",
+          "zeigen": ["lederhaut-schnitt", "hornhaut-schnitt", "vorderkammer-schnitt", "iris-schnitt", "linse-schnitt", "netzhaut-schnitt", "glaskoerper-schnitt", "sehnerv"]
+        }
+      ],
       "wuerfel": { "skalierung": 1.0, "rotation": [0, 0, 0], "hoehe": 0.0 },
       "animation": false
     },
@@ -133,6 +248,50 @@
       "lizenz": "CC0 1.0 (gemeinfrei)",
       "lizenz_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "bearbeitung": "Für WürfelWelt verkleinert und komprimiert",
+      "wuerfel": { "skalierung": 1.0, "rotation": [0, 0, 0], "hoehe": 0.0 },
+      "animation": false
+    },
+    {
+      "id": "niere-schichten",
+      "titel": "Niere (Schichten)",
+      "fach": "biologie",
+      "stufen": ["sek1"],
+      "kurztext": "Die Nieren reinigen das Blut: Sie filtern Abfallstoffe und überschüssiges Wasser heraus und bilden daraus Harn. Mit „Schichten“ schneidest du die linke Niere der Länge nach auf und siehst Rinde, Mark und Nierenbecken.",
+      "datei": "models/biologie/niere-schichten.glb",
+      "vorschau": "models/biologie/niere-schichten.webp",
+      "quelle": "NIH 3D",
+      "quelle_url": "https://3d.nih.gov/entries/3DPX-021001",
+      "urheber": "Human Reference Atlas (HRA), nach Daten des Visible Human Project der National Library of Medicine",
+      "lizenz": "CC BY 4.0",
+      "lizenz_url": "https://creativecommons.org/licenses/by/4.0/",
+      "bearbeitung": "Für WürfelWelt aus zwei Modellen zusammengesetzt (Niere, links: 3DPX-021001; Harnleiter mit Nierenbecken und Nierenkelchen: 3DPX-021023), Harnleiter gekürzt, neu eingefärbt, vereinfacht, um einen Längsschnitt ergänzt und komprimiert",
+      "schichten": [
+        {
+          "name": "Niere",
+          "text": "Die beiden Nieren liegen links und rechts der Wirbelsäule. Jede ist etwa 11 cm lang und bohnenförmig. Sie filtern das Blut und bilden daraus Harn. Der Harnleiter führt den Harn zur Harnblase.",
+          "zeigen": ["nierenkapsel", "nierenhilus", "nierenkelche", "nierenbecken", "harnleiter"]
+        },
+        {
+          "name": "Aufgeschnitten",
+          "text": "Im Längsschnitt sieht man außen die helle Nierenrinde und innen das Nierenmark mit den kegelförmigen Markpyramiden. Ihre Spitzen, die Papillen, ragen in die Nierenkelche.",
+          "zeigen": ["nierenkapsel-schnitt", "nierenrinde-schnitt", "markpyramiden-schnitt", "papillen-schnitt", "nierenhilus-schnitt", "nierenkelche-schnitt", "nierenbecken-schnitt", "harnleiter"]
+        },
+        {
+          "name": "Nierenrinde",
+          "text": "Ohne Kapsel: In der Rinde liegen etwa eine Million winziger Filter, die Nierenkörperchen. Beide Nieren zusammen filtern am Tag rund 180 Liter Vorharn aus dem Blut.",
+          "zeigen": ["nierenrinde", "nierenhilus", "nierenkelche", "nierenbecken", "harnleiter"]
+        },
+        {
+          "name": "Markpyramiden",
+          "text": "Ohne Rinde: In den Markpyramiden wird dem Vorharn fast das ganze Wasser wieder entzogen und zurück ins Blut gegeben. Übrig bleiben etwa 1,5 Liter Harn am Tag.",
+          "zeigen": ["markpyramiden", "papillen", "nierenkelche", "nierenbecken", "harnleiter"]
+        },
+        {
+          "name": "Nierenbecken",
+          "text": "Aus den Papillen tropft der Harn in die Nierenkelche und sammelt sich im Nierenbecken. Von dort fließt er durch den Harnleiter zur Harnblase.",
+          "zeigen": ["papillen", "nierenkelche", "nierenbecken", "harnleiter"]
+        }
+      ],
       "wuerfel": { "skalierung": 1.0, "rotation": [0, 0, 0], "hoehe": 0.0 },
       "animation": false
     },

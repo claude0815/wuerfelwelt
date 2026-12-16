@@ -10,11 +10,13 @@ Ausführen mit Blender (ohne Oberfläche):
 oder mit dem Python-Modul von Blender (pip install bpy, passende Python-Version nötig):
     python tools/z-anatomy/organe-exportieren.py -- Startup.blend skelett .tmp/skelett.glb
 
-Modelle: skelett, gebiss, verdauung, lunge, kreislauf, muskeln. Danach wie jedes andere Modell mit
+Modelle: skelett, gebiss, verdauung, lunge, kreislauf, muskeln, auge. Danach wie jedes andere Modell mit
 `npm run modell -- .tmp/skelett.glb --id skelett --fach biologie --dreiecke 200000` verkleinern
 (siehe docs/MODELL-HINZUFUEGEN.md; --dreiecke beim Skelett 200000, bei Kreislauf und Muskeln 300000).
 Beim Kreislauf werden die Gefäße (Kurven) gröber berechnet, bei den Muskeln wird jedes Teil
 gleichmäßig ausgedünnt – sonst wären es mehrere Millionen Dreiecke.
+Das Auge (linkes Auge mit Augenmuskeln, Sehnerv und Tränenapparat) wird danach noch mit
+tools/schichten/auge-muskeln.mjs in Schichten aufgeteilt und aufgeschnitten.
 
 Bewusst nicht exportiert: Innenohr und Niere (dort nur nicht kommerzielle Lizenz) und das Gehirn
 (Herkunft der Daten unklar) – siehe Lizenzhinweise von Z-Anatomy.
@@ -36,11 +38,23 @@ FARBEN = {  # nach Objektname (Teilstring, klein) oder Material
     'arterie': (200, 30, 30), 'vene': (40, 70, 190),
     'lungenarterie': (60, 90, 205), 'lungenvene': (215, 45, 45), 'herzmuskel': (176, 62, 58),
     'muskel': (182, 68, 60), 'sehne': (236, 228, 208),
+    # Auge
+    'lederhaut': (243, 239, 230), 'hornhaut': (191, 227, 242), 'vorderkammer': (214, 238, 248), 'iris': (110, 74, 42),
+    'linse': (241, 230, 173), 'netzhaut': (239, 159, 92), 'glaskoerper': (220, 236, 243), 'sehnerv': (240, 214, 96),
+    'augenmuskel': (182, 68, 60), 'lidheber': (196, 92, 80), 'traenendruese': (247, 196, 150), 'traenenwege': (110, 170, 215),
 }
+ALPHA = {'hornhaut': 0.3, 'vorderkammer': 0.15, 'glaskoerper': 0.22, 'linse': 0.85}
+
+AUGE = (('sclera', 'lederhaut'), ('cornea', 'hornhaut'), ('anterior chamber', 'vorderkammer'), ('iris', 'iris'),
+        ('lens', 'linse'), ('retina', 'netzhaut'), ('vitreous', 'glaskoerper'), ('optic nerve', 'sehnerv'),
+        ('lacrimal gland', 'traenendruese'), ('lacrimal', 'traenenwege'), ('trochlea', 'sehne'),
+        ('tendinous ring', 'sehne'), ('levator', 'lidheber'), ('muscle', 'augenmuskel'))
 
 def farbe_fuer(o):
     n = o.name.lower()
     m = (o.active_material.name.lower() if o.active_material else '')
+    if modell == 'auge':
+        return next((v for k, v in AUGE if k in n), None)
     if modell == 'muskeln':
         return 'sehne' if m.startswith(('tendon', 'ligament', 'cartilage')) else 'muskel'
     if modell == 'kreislauf':  # nur nach Material: Gefäßnamen enthalten Organnamen („Cystic artery“)
@@ -107,6 +121,10 @@ AUSWAHL = {
     # Muskeln und Sehnen; Faszien (würden die Muskeln verhüllen), Schleimbeutel und Gelenkkapseln nicht
     'muskeln': lambda: [o for o in sammlung('4:') if sichtbar(o) and not any('fasci' in v.lower() for v in vorfahren(o))
                         and not (o.active_material and o.active_material.name.lower().startswith(('bursa', 'articular capsule', 'fascia')))],
+    # linkes Auge: Augapfel, Augenmuskeln, Sehnerv, Tränenapparat (ohne Hilfsformen, Lidknorpel und Halteband)
+    'auge': lambda: [o for o in bpy.data.objects if sichtbar(o) and o.name.endswith('.l')
+                     and (unter(o, {'Eye.g', 'Extra-ocular muscles.g'}) or o.name == 'Optic nerve (II).l')
+                     and not any(k in o.name for k in ('segment of eyeball', 'Suspensory ligament', 'tarsus', 'Zonular', '-curve'))],
 }
 # Gefäße sind Kurven mit runden Röhren (12 Segmente im Querschnitt, 12 Schritte je Kurvenstück):
 # gröber berechnen, das genügt für die Übersicht. Muskeln: jedes Teil auf diesen Anteil ausdünnen.
@@ -123,8 +141,10 @@ def material(key):
     b = m.node_tree.nodes.get('Principled BSDF')
     b.inputs['Base Color'].default_value = (*lin(FARBEN[key]), 1)
     b.inputs['Roughness'].default_value = 0.35 if key in ('zahn', 'galle', 'leber', 'magen', 'duenndarm', 'dickdarm', 'zunge') else 0.6
-    if (modell == 'lunge' and key == 'lunge') or (modell == 'gebiss' and key == 'zahnfleisch'):
-        b.inputs['Alpha'].default_value = 0.45 if key == 'lunge' else 0.5
+    alpha = ALPHA.get(key) if modell == 'auge' else 0.45 if (modell == 'lunge' and key == 'lunge') \
+        else 0.5 if (modell == 'gebiss' and key == 'zahnfleisch') else None
+    if alpha:
+        b.inputs['Alpha'].default_value = alpha
         if hasattr(m, 'surface_render_method'): m.surface_render_method = 'BLENDED'
         if hasattr(m, 'blend_method'): m.blend_method = 'BLEND'
     mats[key] = m

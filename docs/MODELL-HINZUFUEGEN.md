@@ -186,7 +186,7 @@ Die übrigen Felder füllt das Programm selbst aus:
 - `id`, `fach`, `datei` und `vorschau`: nicht ändern.
 - `animation`: `true`, wenn sich das Modell bewegt.
 - `wuerfel`: Feineinstellung für die Würfel-Ansicht:
-  - `skalierung`: 1.0 ist die automatische Größe (das Modell verdeckt den Würfel), 0.8 ist kleiner,
+  - `skalierung`: 1.0 ist die automatische Größe (das Modell verdeckt den Würfel fast), 0.8 ist kleiner,
     1.3 ist größer.
   - `rotation`: Drehung in Grad.
   - `hoehe`: nach oben schieben, in Würfelkanten.
@@ -194,6 +194,38 @@ Die übrigen Felder füllt das Programm selbst aus:
   Meist passt der Standard.
 
 Achte auf die **Anführungszeichen** `"…"` um jeden Text und die **Kommas** zwischen den Feldern.
+
+### Modelle mit Schichten (für Fortgeschrittene)
+
+Ein Modell kann **Schichten** haben: Auf der Modellseite erscheinen dann Knöpfe, in der AR-Ansicht eine Leiste mit
+Pfeilen, und man öffnet das Modell Schale für Schale (Beispiele: Auge, Herz, Niere). Jede Schicht zählt auf,
+welche **Materialien** des Modells zu sehen sind; alle anderen Teile werden ausgeblendet:
+
+```json
+"schichten": [
+  { "name": "Augapfel", "text": "Außen schützt die weiße Lederhaut das Auge. …", "zeigen": ["lederhaut", "hornhaut", "iris"] },
+  { "name": "Linse", "text": "Die Linse hängt an feinen Fasern …", "zeigen": ["linse", "zonulafasern"] }
+]
+```
+
+- `name`: kurzer Name der Schicht (steht auf dem Knopf), `text`: ein bis drei Sätze dazu (freiwillig).
+- `zeigen`: Namen der Materialien, genau wie im Modell. Die Namen müssen im Modell eindeutig sein.
+- Die erste Schicht ist die, mit der das Modell startet.
+
+Dafür muss das Modell passend gebaut sein: jede Schicht mit eigenen Materialnamen, aufgeschnittene Fassungen als
+eigene Teile. Das erledigen die Bauskripte in `tools/schichten/` (je eines für Auge, Auge mit Augenmuskeln, Herz und
+Niere; oben in jeder Datei steht, woher das Original kommt und wie man sie aufruft). Sie färben die Teile neu ein,
+vereinfachen sie, schneiden einen Teil heraus und geben die fertige Liste `"schichten"` aus. Die gemeinsamen
+Hilfen dafür stehen in `tools/lib/schichten.mjs`.
+
+Das Vorschaubild zeigt mit `--schicht 2` die zweite Schicht (der Eintrag muss dafür schon in `catalog.json` stehen):
+
+```bash
+npm run modell -- --id herz-schichten --fach biologie --nur-vorschau --schicht 2 --blick 10,40
+```
+
+`npm run pruefen` meldet Schichten, die Materialien nennen, die es im Modell nicht gibt, und Materialien, die
+keine Schicht zeigt.
 
 ## 6. Prüfen
 
@@ -230,7 +262,8 @@ ist nur nötig, wenn sich am Programm selbst etwas ändert (`npm run pruefen` sa
 
 **Das Modell ist in der App viel zu klein oder zu groß.**
 Die App rechnet für jedes Modell selbst aus, wie groß es sein muss, damit der Würfel dahinter
-verschwindet. Dazu setzt sie den Würfel in den dicksten Teil des Modells. Sehr schlanke Modelle
+verschwindet, und nimmt davon 85 % (man kann das Kamerabild ausblenden, dann stört der Würfel nicht).
+Dazu setzt sie den Würfel in den dicksten Teil des Modells. Sehr schlanke Modelle
 (z. B. eine Rakete) oder Modelle mit Lücken (z. B. DNA) würden dabei riesig; sie werden höchstens
 fünf Würfelkanten groß, und der Würfel bleibt teilweise sichtbar. Für Feinheiten `"skalierung"` im
 Eintrag ändern, z. B. `0.8` oder `1.3`. Im Unterricht kann man außerdem mit zwei Fingern zoomen.
