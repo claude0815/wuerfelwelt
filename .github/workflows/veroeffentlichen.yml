@@ -1,0 +1,58 @@
+# Prüft Katalog, Modelle und Offline-Liste und veröffentlicht nur die Dateien der App auf GitHub Pages
+# (nicht tools/, docs/ und die Entwicklungsdateien). Veröffentlicht wird nur der Stand auf main.
+name: Prüfen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Katalog, Modelle und Offline-Liste prüfen
+        run: npm run pruefen
+      - name: Nur die Dateien der App zusammenstellen
+        run: |
+          mkdir _site
+          cp -r index.html sw.js manifest.webmanifest config.js catalog.json LICENSE robots.txt .nojekyll \
+            css js vendor targets icons print texte models _site/
+      - name: Seite als Pages-Artefakt hochladen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+
+  veroeffentlichen:
+    name: Veröffentlichen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: pruefen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
