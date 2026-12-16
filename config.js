@@ -106,14 +106,16 @@ export const CONFIG = {
     // One-Euro-Filter (Glättung): minCutoff kleiner = ruhiger im Stand; beta/betaRot größer und
     // dCutoff größer = folgt schnellen Bewegungen (Lage/Drehung) mit weniger Verzögerung
     filter: { minCutoff: 1.2, beta: 8.0, betaRot: 12.0, dCutoff: 3.0 },
-    // Größe und Platz des Modells. Standard: Das Modell sitzt mitten im Würfel und ist so groß,
+    // Größe und Platz des Modells. Standard: Das Modell sitzt mitten im Würfel und ist etwa so groß,
     // dass der Würfel dahinter verschwindet – man hält das Modell selbst in der Hand.
-    modellGroesse: 'auto', // 'auto': je Modell so groß, dass es den Würfel verdeckt · Zahl: feste Größe (größte Ausdehnung in Würfelkanten)
+    modellGroesse: 'auto', // 'auto': je Modell so groß, dass es den Würfel (fast) verdeckt · Zahl: feste Größe (größte Ausdehnung in Würfelkanten)
     // Ausrechnen der Größe bei 'auto' (siehe js/ar/model-loader.js, deckendeGroesse): Der Würfel
     // wird in den dicksten Teil des Modells gesetzt und das Modell so weit vergrößert, dass er aus
     // jeder Richtung verdeckt ist. `max` begrenzt schlanke Modelle (Rakete, Fuchs) und Modelle mit
     // Lücken (DNA), die sonst riesig würden – dort bleibt der Würfel teilweise sichtbar.
-    abdecken: { richtungen: 26, zuschlag: 1.05, min: 1.5, max: 5 },
+    // `faktor`: das Ergebnis danach noch etwas verkleinern (1 = Würfel ganz verdeckt). Weil sich das
+    // Kamerabild ausblenden lässt, darf der Würfel am Rand ein wenig hervorschauen.
+    abdecken: { richtungen: 26, zuschlag: 1.05, min: 1.5, max: 5, faktor: 0.85 },
     modellPlatz: 'mitte', // 'mitte': Modell sitzt im Würfel · 'oben': Modell steht auf dem Würfel
     verdecken: true, // nur bei 'oben': der echte Würfel verdeckt Modellteile, die hinter ihm liegen
     zoom: { min: 0.25, max: 3, schritt: 1.25 }, // Zoom mit zwei Fingern oder den Knöpfen + und − (relativ zur Grundgröße)

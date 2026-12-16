@@ -74,7 +74,7 @@ export class DebugPanel {
     z.push(`Wieder aufgenommen ${s.wiederaufnahmen || 0} · sofort wiedergefunden ${s.sofortGefunden || 0} von ${s.gezielteSuchen || 0} · nachgeführt ${s.nachgefuehrt || 0} · Sprünge übergangen ${s.spruengeGehalten || 0}`);
     z.push(`Abweichung zw. Seiten vor dem Einpassen: ${s.abweichungGrad.toFixed(1)}° / ${(s.abweichungKante * 100).toFixed(0)} % Kante (Spitze ${s.maxAbweichungGrad.toFixed(1)}°)`);
     const gr = v.groesse;
-    z.push(`Modell: Grundgröße ${(v.modell?.userData.platzierung?.grund ?? 0).toFixed(2)} Kanten${gr ? ` (berechnet ${gr.roh.toFixed(2)}${gr.gedeckelt ? ', begrenzt' : ''}, ${gr.ms.toFixed(0)} ms)` : ''} · Zoom ${v.zoom.toFixed(2)}`);
+    z.push(`Modell: Grundgröße ${(v.modell?.userData.platzierung?.grund ?? 0).toFixed(2)} Kanten${gr ? ` (berechnet ${gr.roh.toFixed(2)}${gr.gedeckelt ? ', begrenzt' : ''}${gr.faktor && gr.faktor !== 1 ? `, × ${gr.faktor}` : ''}, ${gr.ms.toFixed(0)} ms)` : ''} · Zoom ${v.zoom.toFixed(2)}`);
     const out = t.output;
     const seit = performance.now() - out.lastSeen;
     const zusatz = seit > t.opt.haltezeitMs ? ' (Modell wird ausgeblendet)' : out.weiterbewegt ? ' (Modell bewegt sich weiter)' : '';

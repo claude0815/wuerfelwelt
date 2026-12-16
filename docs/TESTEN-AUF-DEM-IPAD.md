@@ -230,6 +230,7 @@ Mehrere Parameter mit `&` verbinden, z. B. `?debug&proc=540&maxTrack=1`.
 | `platz=mitte` / `platz=oben` | mitte | Modell sitzt im Würfel und verdeckt ihn, oder es steht auf dem Würfel |
 | `groesse=auto` / `groesse=2` | auto | Grundgröße vor dem Zoomen: `auto` = so groß, dass der Würfel verdeckt ist (je Modell ausgerechnet); eine Zahl = feste größte Ausdehnung in Würfelkanten |
 | `maxGroesse=5` | 5 | höchste automatische Grundgröße (schlanke Modelle wie die Rakete würden sonst riesig) |
+| `groessenFaktor=0.85` | 0.85 | automatische Grundgröße danach so verkleinern (1 = Würfel ganz verdeckt) |
 | `verdecken=0` | an | nur bei `platz=oben`: der echte Würfel verdeckt keine Modellteile |
 | `sync=0` | an | Kamerabild und Modell nicht gemeinsam zeichnen (Live-Video, Modell darüber – zum Vergleich, falls es ruckelt) |
 | `vorhersage=0.8` | 0,8 | Bewegung ins nächste Bild fortschreiben (0 = aus) |

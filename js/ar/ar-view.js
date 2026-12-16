@@ -463,21 +463,22 @@ export class ARView {
     const g = this.opt.modellGroesse;
     if (typeof g === 'number' && g > 0) return g;
     if (this.opt.modellPlatz !== 'mitte') return 1;
+    const faktor = this.opt.abdecken?.faktor ?? 1;
     const schluessel = eintrag.eigen ? null : `${eintrag.id}|${(eintrag.wuerfel?.rotation || []).join(',')}|${eintrag.wuerfel?.skalierung ?? 1}`;
     if (schluessel && groessenCache.has(schluessel)) {
       this.groesse = groessenCache.get(schluessel);
-      return this.groesse.groesse;
+      return this.groesse.groesse * faktor;
     }
     const t0 = performance.now();
     try {
       const e = deckendeGroesse(this.renderer, huelle, this.opt.abdecken);
-      this.groesse = { ...e, ms: performance.now() - t0 };
+      this.groesse = { ...e, faktor, ms: performance.now() - t0 };
       delete this.groesse.jeRichtung;
       if (schluessel) groessenCache.set(schluessel, this.groesse);
-      return e.groesse;
+      return e.groesse * faktor;
     } catch (err) {
       console.warn('Größe konnte nicht ausgerechnet werden', err);
-      return 2;
+      return 2 * faktor;
     }
   }
 
